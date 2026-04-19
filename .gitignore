@@ -1,0 +1,11 @@
+node_modules/
+.env
+dist/
+build/
+node_modules/
+
+backend/.deer-flow/
+*.db
+*.db-wal
+*.db-shm
+pr-build/

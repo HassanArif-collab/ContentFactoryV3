@@ -1,0 +1,69 @@
+# DeerFlow Configuration
+config_version: 7
+log_level: info
+
+token_usage:
+  enabled: true
+
+models:
+  - name: nemotron-3-nano
+    display_name: Nemotron 3 Nano 30B (Cloud)
+    use: langchain_openai:ChatOpenAI
+    model: nemotron-3-nano:30b-cloud
+    api_key: $OLLAMA_CLOUD_KEY
+    base_url: http://localhost:11434/v1
+    request_timeout: 600.0
+    max_retries: 2
+    max_tokens: 8192
+    temperature: 0.7
+    stream_usage: true
+    supports_thinking: true
+    supports_vision: false
+
+tool_groups:
+  - name: web
+  - name: file:read
+  - name: file:write
+  - name: bash
+
+tools:
+  - name: web_search
+    group: web
+    use: deerflow.community.ddg_search.tools:web_search_tool
+    max_results: 5
+  - name: web_fetch
+    group: web
+    use: deerflow.community.jina_ai.tools:web_fetch_tool
+    timeout: 10
+  - name: ls
+    group: file:read
+    use: deerflow.sandbox.tools:ls_tool
+  - name: read_file
+    group: file:read
+    use: deerflow.sandbox.tools:read_file_tool
+  - name: write_file
+    group: file:write
+    use: deerflow.sandbox.tools:write_file_tool
+  - name: str_replace
+    group: file:write
+    use: deerflow.sandbox.tools:str_replace_tool
+  - name: bash
+    group: bash
+    use: deerflow.sandbox.tools:bash_tool
+
+sandbox:
+  use: deerflow.sandbox.local:LocalSandboxProvider
+  allow_host_bash: true
+  bash_output_max_chars: 20000
+  read_file_output_max_chars: 50000
+  ls_output_max_chars: 20000
+
+memory:
+  enabled: true
+  storage_path: memory.json
+  debounce_seconds: 30
+  max_facts: 100
+
+checkpointer:
+  type: sqlite
+  connection_string: checkpoints.db

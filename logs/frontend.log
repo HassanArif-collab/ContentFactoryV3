@@ -1,0 +1,23 @@
+
+> deer-flow-frontend@0.1.0 dev G:\Tech\AI Orchestration System\ContentFactoryV3\frontend
+> next dev --turbo
+
+- [36minfo[0m [nextra] You have Next.js i18n enabled, read here https://nextjs.org/docs/app/building-your-application/routing/internationalization for the docs.
+▲ Next.js 16.1.7 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.102:3000
+- Environments: .env
+- Experiments (use with caution):
+  · optimizePackageImports
+
+✓ Starting...
+✓ Ready in 15.9s
+○ Compiling / ...
+ GET / 200 in 27.5s (compile: 26.7s, render: 810ms)
+○ Compiling /workspace ...
+ GET /workspace 307 in 46s (compile: 45s, render: 659ms)
+○ Compiling /workspace/chats/[thread_id] ...
+ GET /workspace/chats/new 200 in 9.6s (compile: 9.2s, render: 321ms)
+ GET /workspace/chats/969a5e55-d2d2-4377-ab60-01566cdee794 200 in 82ms (compile: 27ms, render: 54ms)
+ GET /workspace/chats/969a5e55-d2d2-4377-ab60-01566cdee794 200 in 215ms (compile: 57ms, render: 158ms)
+ GET /workspace/chats/new 200 in 53ms (compile: 20ms, render: 33ms)
