@@ -9,3 +9,7 @@ backend/.deer-flow/
 *.db-wal
 *.db-shm
 pr-build/
+
+frontend/public/demo/
+frontend/public/images/
+backend/uv.lock
